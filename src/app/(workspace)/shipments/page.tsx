@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { saveSearchAction } from "@/app/actions/workspace";
-import { PageHeading } from "@/components/page-heading";
+import { EmptyState, PageHeading } from "@/components/page-heading";
 import { getDb } from "@/lib/db";
 import { countries, shipmentSources, shipments } from "@/lib/db/schema";
 import { countShipments, queryShipments, sanitizeShipmentFilters } from "@/lib/shipment-queries";
@@ -42,10 +42,10 @@ export default async function ShipmentsPage({ searchParams }: { searchParams: Pr
     </form>
     <section className="card">
       {rows.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>Exporter → Buyer</th><th>Product / HS code</th><th>Origin → destination</th><th>Quantity</th><th>Reported value</th><th>Source</th></tr></thead><tbody>
-        {rows.map((row) => <tr key={row.id}><td><Link href={`/shipments/${row.id}`}>{row.date}</Link>{row.demo && <span className="badge demo">Demo</span>}</td><td><Link href={`/companies/${row.exporterId}`}>{row.exporter}</Link> → <Link href={`/companies/${row.buyerId}`}>{row.buyer}</Link></td><td>{row.product}{row.code ? ` · ${row.code}` : ""}</td><td>{row.origin} → {row.destination}</td><td>{row.quantity} {row.unit}</td><td>{row.value} {row.currency}</td><td>{row.source ?? "—"}</td></tr>)}
-      </tbody></table></div> : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No matching shipment records</h3><p>Adjust your filters, import a CSV, or seed the database with clearly marked demonstration records.</p></div>}
-      <div className="pagination"><span>{formatNumber(total.value)} matching records · Page {page} of {totalPages}</span><span>{page > 1 && <Link href={`?${new URLSearchParams({ ...Object.fromEntries(current), page: String(page - 1) })}`}>← Previous</Link>} {page < totalPages && <Link href={`?${new URLSearchParams({ ...Object.fromEntries(current), page: String(page + 1) })}`}>Next →</Link>}</span></div>
+        {rows.map((row) => <tr key={row.id}><td className="nowrap"><Link href={`/shipments/${row.id}`}>{row.date}</Link>{row.demo && <span className="badge demo">Demo</span>}</td><td><Link href={`/companies/${row.exporterId}`}>{row.exporter}</Link><span className="route-arrow">→</span><Link href={`/companies/${row.buyerId}`}>{row.buyer}</Link></td><td>{row.product}{row.code ? ` · ${row.code}` : ""}</td><td>{row.origin}<span className="route-arrow">→</span>{row.destination}</td><td className="num">{row.quantity} {row.unit}</td><td className="num">{row.value} {row.currency}</td><td>{row.source ?? "—"}</td></tr>)}
+      </tbody></table></div> : <EmptyState title="No matching shipment records" description="Adjust your filters, import a CSV, or seed the database with clearly marked demonstration records." />}
+      <div className="pagination"><span>{formatNumber(total.value)} matching records · Page {page} of {totalPages}</span><span className="pagination-links">{page > 1 && <Link className="button button-small" href={`?${new URLSearchParams({ ...Object.fromEntries(current), page: String(page - 1) })}`}>← Previous</Link>} {page < totalPages && <Link className="button button-small" href={`?${new URLSearchParams({ ...Object.fromEntries(current), page: String(page + 1) })}`}>Next →</Link>}</span></div>
     </section>
-    <p className="form-footnote" style={{ textAlign: "left", marginTop: 13 }}>Reported amounts retain the source currency. Different currencies are not added or compared.</p>
+    <p className="page-footnote">Reported amounts retain the source currency. Different currencies are not added or compared.</p>
   </>;
 }

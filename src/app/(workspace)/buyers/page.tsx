@@ -2,7 +2,7 @@ import Link from "next/link";
 import { and, asc, countDistinct, desc, eq, ilike, inArray } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { addLeadItemAction, toggleSavedCompanyAction } from "@/app/actions/workspace";
-import { PageHeading } from "@/components/page-heading";
+import { EmptyState, PageHeading } from "@/components/page-heading";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { buyerLeadLists, companies, companyRoles, countries, hsCodes, products, savedCompanies, shipments } from "@/lib/db/schema";
@@ -60,6 +60,11 @@ export default async function BuyersPage({ searchParams }: { searchParams: Promi
   ]);
   const savedSet = new Set(saved.map((item) => item.companyId));
   const totalPages = Math.max(1, Math.ceil(Number(total.value) / PAGE_SIZE));
+  const pageQuery = (target: number) => {
+    const query = new URLSearchParams(Object.entries(params).flatMap(([key, value]) => typeof value === "string" && key !== "page" ? [[key, value]] : []));
+    query.set("page", String(target));
+    return query.toString();
+  };
   return <>
     <PageHeading title="Buyer discovery" description="Find buyers connected to recorded trade activity and organize your research." />
     <form className="filter-bar">
@@ -70,16 +75,16 @@ export default async function BuyersPage({ searchParams }: { searchParams: Promi
       <input name="exporter" placeholder="Connected exporter" defaultValue={exporterQuery} aria-label="Connected exporter" />
       <button className="button button-primary">Find buyers</button><Link className="button" href="/buyers">Reset</Link>
     </form>
-    {!lists.length && <div className="notice">Create a buyer lead list to add companies directly from search results. Start under <Link href="/leads" style={{ textDecoration: "underline" }}>Buyer lead lists</Link>.</div>}
+    {!lists.length && <div className="notice">Create a buyer lead list to add companies directly from search results. Start under <Link href="/leads">Buyer lead lists</Link>.</div>}
     <section className="card">
       {rows.length ? <div className="table-wrap"><table><thead><tr><th>Buyer</th><th>Location</th><th>Shipment records</th><th>Research actions</th></tr></thead><tbody>
-        {rows.map((row) => <tr key={row.id}><td><Link href={`/companies/${row.id}`}>{row.name}</Link>{row.demo && <span className="badge demo">Demo</span>}</td><td>{[row.city, row.country].filter(Boolean).join(", ") || "—"}</td><td>{formatNumber(row.shipmentCount)}</td><td><div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        {rows.map((row) => <tr key={row.id}><td><Link href={`/companies/${row.id}`}>{row.name}</Link>{row.demo && <span className="badge demo">Demo</span>}</td><td>{[row.city, row.country].filter(Boolean).join(", ") || "—"}</td><td>{formatNumber(row.shipmentCount)}</td><td><div className="button-row">
           <form action={toggleSavedCompanyAction}><input type="hidden" name="companyId" value={row.id} /><button className="button" type="submit">{savedSet.has(row.id) ? "Unsave" : "Save"}</button></form>
           {lists.length > 0 && <form action={addLeadItemAction} className="inline-form"><input type="hidden" name="companyId" value={row.id} /><select name="listId" aria-label={`Add ${row.name} to a list`} required defaultValue=""><option value="" disabled>Add to list</option>{lists.map((list) => <option key={list.id} value={list.id}>{list.name}</option>)}</select><button className="button" type="submit">Add</button></form>}
         </div></td></tr>)}
-      </tbody></table></div> : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No matching buyers</h3><p>Buyers appear here only when present in company role records. Change your filters or import more records.</p></div>}
-      <div className="pagination"><span>{formatNumber(total.value)} buyers · Page {page} of {totalPages}</span><span>{page > 1 && <Link href={`?page=${page - 1}`}>← Previous</Link>} {page < totalPages && <Link href={`?page=${page + 1}`}>Next →</Link>}</span></div>
+      </tbody></table></div> : <EmptyState title="No matching buyers" description="Buyers appear here only when present in company role records. Change your filters or import more records." />}
+      <div className="pagination"><span>{formatNumber(total.value)} buyers · Page {page} of {totalPages}</span><span className="pagination-links">{page > 1 && <Link className="button button-small" href={`?${pageQuery(page - 1)}`}>← Previous</Link>} {page < totalPages && <Link className="button button-small" href={`?${pageQuery(page + 1)}`}>Next →</Link>}</span></div>
     </section>
-    <p className="form-footnote" style={{ textAlign: "left", marginTop: 14 }}>Buyer connections indicate recorded shipment relationships, not verified current purchasing intent.</p>
+    <p className="page-footnote">Buyer connections indicate recorded shipment relationships, not verified current purchasing intent.</p>
   </>;
 }

@@ -39,7 +39,7 @@ export default async function MarketsPage({ searchParams }: { searchParams: Prom
       <select name="hs" defaultValue={params.hs ?? ""}><option value="">All HS codes</option>{codesList.map((item) => <option key={item.id} value={item.id}>{item.code} — {item.description}</option>)}</select>
       <button className="button button-primary">Explore market records</button><a className="button" href="/markets">Reset</a>
     </form>
-    <div className="stat-grid" style={{ gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
+    <div className="stat-grid cols-3">
       <div className="stat-card"><span className="stat-label">Matching shipment records</span><strong className="stat-value">{formatNumber(recordTotal.value)}</strong></div>
       <div className="stat-card"><span className="stat-label">Recorded destination countries</span><strong className="stat-value">{formatNumber(markets.length)}</strong></div>
       <div className="stat-card"><span className="stat-label">Recorded products</span><strong className="stat-value">{formatNumber(productCounts.length)}</strong></div>
@@ -49,7 +49,7 @@ export default async function MarketsPage({ searchParams }: { searchParams: Prom
       <section className="card"><div className="card-title"><div><h2>Frequently recorded products</h2><p>Record counts, not market demand</p></div></div><RankingChart data={productCounts} /></section>
     </div>
     <section className="card"><div className="card-title"><div><h2>Destination markets</h2><p>Recorded buyers, exporters, and shipments by destination</p></div></div>
-      {markets.length ? <div className="table-wrap"><table><thead><tr><th>Destination country</th><th>Shipment records</th><th>Unique buyers in records</th><th>Unique exporters in records</th></tr></thead><tbody>{markets.map((row) => <tr key={row.id}><td>{row.name}</td><td>{formatNumber(row.count)}</td><td>{formatNumber(row.buyers)}</td><td>{formatNumber(row.exporters)}</td></tr>)}</tbody></table></div> : <p className="form-footnote" style={{ padding: 18 }}>No matching destination activity is recorded.</p>}
+      {markets.length ? <div className="table-wrap"><table><thead><tr><th>Destination country</th><th>Shipment records</th><th>Unique buyers in records</th><th>Unique exporters in records</th></tr></thead><tbody>{markets.map((row) => <tr key={row.id}><td>{row.name}</td><td>{formatNumber(row.count)}</td><td>{formatNumber(row.buyers)}</td><td>{formatNumber(row.exporters)}</td></tr>)}</tbody></table></div> : <p className="card-note">No matching destination activity is recorded.</p>}
     </section>
   </>;
 }
