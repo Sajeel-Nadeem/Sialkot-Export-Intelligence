@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Bookmark, Boxes, Building2, ChartNoAxesCombined, CircleHelp,
   Globe2, LayoutDashboard, Network, Search, Settings, Upload, UsersRound,
 } from "lucide-react";
+import { SeiLogo } from "@/components/sei-logo";
 
 const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -19,19 +23,18 @@ const links = [
 ];
 
 export function AppSidebar({ userName }: { userName: string }) {
+  const pathname = usePathname();
   return (
     <aside className="sidebar">
-      <Link href="/dashboard" className="brand">
-        <span className="brand-mark">SE</span>
-        <span><strong>SEI</strong><small>Export Intelligence</small></span>
-      </Link>
+      <SeiLogo />
       <div className="sidebar-label">WORKSPACE</div>
       <nav className="nav-links" aria-label="Main navigation">
-        {links.map(({ href, label, icon: Icon }) => (
-          <Link className="nav-link" href={href} key={href}>
+        {links.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
+          return <Link className={`nav-link${active ? " active" : ""}`} href={href} key={href} aria-current={active ? "page" : undefined}>
             <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
-          </Link>
-        ))}
+          </Link>;
+        })}
       </nav>
       <div className="sidebar-bottom">
         <div className="help-note"><CircleHelp size={17} /><span>Trade records are not a complete measure of market demand.</span></div>

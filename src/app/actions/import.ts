@@ -79,7 +79,7 @@ export async function importCsvAction(formData: FormData) {
       shipmentDate: row.raw.shipment_date, quantity: row.raw.quantity, quantityUnit: row.raw.quantity_unit,
       reportedValue: row.raw.reported_value, currency: row.raw.currency.toUpperCase(),
       transportMode: row.raw.transport_mode || null, sourceId: sourceId ?? null,
-      originalData: row.raw as Record<string, unknown>, isDemo: false,
+      originalData: row.raw as Record<string, unknown>, isDemo: row.raw.is_demo?.toLowerCase() === "true",
     } : undefined };
   });
   const totals = await db.transaction(async (tx) => {

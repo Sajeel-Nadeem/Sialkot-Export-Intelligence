@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Activity, ArrowRight, BarChart3, Globe2, Search } from "lucide-react";
+import { SeiLogo } from "@/components/sei-logo";
 
 export default function Home() {
   return (
     <main className="landing">
       <header className="landing-nav">
-        <Link href="/" className="brand"><span className="brand-mark">SE</span><span><strong>SEI</strong><small>Export Intelligence</small></span></Link>
+        <SeiLogo href="/" />
         <Link className="button" href="/login">Sign in <ArrowRight size={14} /></Link>
       </header>
       <section className="hero">
