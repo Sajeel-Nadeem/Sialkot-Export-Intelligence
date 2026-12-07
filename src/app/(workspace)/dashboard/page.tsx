@@ -56,7 +56,7 @@ export default async function DashboardPage() {
     </div>
     {!Number(shipmentCount.value) && <div className="notice">No shipment records yet. Import your own dataset or run the seed script to load clearly labeled demonstration records.</div>}
     <div className="dashboard-grid">
-      <section className="card"><div className="card-title"><div><h2>Shipment activity</h2><p>Recorded shipments by month</p></div><Activity size={17} color="#176653" /></div><ActivityChart data={activity} /></section>
+      <section className="card"><div className="card-title"><div><h2>Shipment activity</h2><p>Recorded shipments by month</p></div><Activity size={17} className="card-icon" /></div><ActivityChart data={activity} /></section>
       <section className="card"><div className="card-title"><div><h2>Destinations</h2><p>Shipment records by destination</p></div></div><DistributionChart data={destinations} /></section>
     </div>
     <div className="dashboard-grid equal">
@@ -66,9 +66,9 @@ export default async function DashboardPage() {
     <div className="dashboard-grid equal">
       <section className="card"><div className="card-title"><div><h2>Exporter activity</h2><p>Most frequent exporters in recorded shipments</p></div></div><RankingChart data={exporterActivity} /></section>
       <section className="card"><div className="card-title"><div><h2>Recent shipment records</h2><p>Latest activity in this dataset</p></div><Link href="/shipments" className="button">View all</Link></div>
-        {recent.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Exporter / buyer</th><th>Destination</th></tr></thead><tbody>{recent.map((row) => <tr key={row.id}><td>{row.date}{row.demo && <span className="badge demo">Demo</span>}</td><td>{row.product}</td><td>{row.exporter} → {row.buyer}</td><td>{row.country}</td></tr>)}</tbody></table></div> : <EmptyState title="No activity to show" description="Shipment rows will appear here after records have been imported." />}
+        {recent.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Exporter / buyer</th><th>Destination</th></tr></thead><tbody>{recent.map((row) => <tr key={row.id}><td className="nowrap">{row.date}{row.demo && <span className="badge demo">Demo</span>}</td><td>{row.product}</td><td>{row.exporter}<span className="route-arrow">→</span>{row.buyer}</td><td>{row.country}</td></tr>)}</tbody></table></div> : <EmptyState title="No activity to show" description="Shipment rows will appear here after records have been imported." />}
       </section>
     </div>
-    <p className="form-footnote" style={{ textAlign: "left", marginTop: 16 }}>Statistics summarize records available in this database; they do not represent total international market demand.</p>
+    <p className="page-footnote">Statistics summarize records available in this database; they do not represent total international market demand.</p>
   </>;
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { and, asc, countDistinct, desc, eq, ilike, or } from "drizzle-orm";
 import { createCompanyAction } from "@/app/actions/workspace";
-import { PageHeading } from "@/components/page-heading";
+import { EmptyState, PageHeading } from "@/components/page-heading";
 import { SubmitButton } from "@/components/submit-button";
 import { getDb } from "@/lib/db";
 import { companies, companyRoles, countries, productCategories, products, shipments } from "@/lib/db/schema";
@@ -78,8 +78,8 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
     <section className="card">
       {rows.length ? <div className="table-wrap"><table><thead><tr><th>Company</th><th>Roles</th><th>Location</th><th>Dataset</th><th>Added</th></tr></thead><tbody>
         {rows.map((row) => <tr key={row.id}><td><Link href={`/companies/${row.id}`}>{row.name}</Link>{row.verified && <span className="badge">Verified</span>}</td><td>{(roleMap.get(row.id) ?? []).map((item) => <span className="badge" key={item}>{item}</span>)}</td><td>{[row.city, row.country].filter(Boolean).join(", ") || "—"}</td><td>{row.demo && <span className="badge demo">Demo</span>}</td><td>{new Date(row.createdAt).toLocaleDateString()}</td></tr>)}
-      </tbody></table></div> : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No matching companies</h3><p>Try changing your filters or add a company record to the dataset.</p></div>}
-      <div className="pagination"><span>{formatNumber(total.value)} companies · Page {page} of {totalPages}</span><span>{page > 1 && <Link href={`?${new URLSearchParams({ ...Object.fromEntries(currentQuery), page: String(page - 1) })}`}>← Previous</Link>} {page < totalPages && <Link href={`?${new URLSearchParams({ ...Object.fromEntries(currentQuery), page: String(page + 1) })}`}>Next →</Link>}</span></div>
+      </tbody></table></div> : <EmptyState title="No matching companies" description="Try changing your filters or add a company record to the dataset." />}
+      <div className="pagination"><span>{formatNumber(total.value)} companies · Page {page} of {totalPages}</span><span className="pagination-links">{page > 1 && <Link className="button button-small" href={`?${new URLSearchParams({ ...Object.fromEntries(currentQuery), page: String(page - 1) })}`}>← Previous</Link>} {page < totalPages && <Link className="button button-small" href={`?${new URLSearchParams({ ...Object.fromEntries(currentQuery), page: String(page + 1) })}`}>Next →</Link>}</span></div>
     </section>
   </>;
 }

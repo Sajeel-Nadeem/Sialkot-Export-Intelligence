@@ -26,10 +26,10 @@ export function ImportForm() {
   }
   return <form action={importCsvAction} className="form-stack">
     <label>Choose CSV file<input type="file" name="file" accept=".csv,text/csv" required onChange={onChange} /></label>
-    {preview && <div className="card" style={{ background: "#fbfcfb" }}>
-      <strong>{preview.fileName}</strong><p style={{ color: "#748078", fontSize: 12 }}>{preview.rowCount.toLocaleString()} data rows detected</p>
-      {preview.error ? <p className="form-error">{preview.error}</p> : <p style={{ color: "#28644f", fontSize: 12 }}>Required columns detected. Server validation will check every value and database relationship before recording results.</p>}
-      {preview.example.length > 0 && <><p className="stat-label">Sample rows (raw CSV)</p><pre style={{ whiteSpace: "pre-wrap", color: "#64726a", fontSize: 10 }}>{preview.example.join("\n")}</pre></>}
+    {preview && <div className="import-preview">
+      <strong>{preview.fileName}</strong><p className="import-meta">{preview.rowCount.toLocaleString()} data rows detected</p>
+      {preview.error ? <p className="form-error">{preview.error}</p> : <p className="import-ok">Required columns detected. Server validation will check every value and database relationship before recording results.</p>}
+      {preview.example.length > 0 && <><p className="import-meta">Sample rows (raw CSV)</p><pre className="import-sample">{preview.example.join("\n")}</pre></>}
     </div>}
     <SubmitButton className="button button-primary">Validate and import records</SubmitButton>
   </form>;

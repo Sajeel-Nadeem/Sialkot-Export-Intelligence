@@ -1,5 +1,6 @@
+import { ArrowLeftRight } from "lucide-react";
 import { count, countDistinct, desc, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
-import { PageHeading } from "@/components/page-heading";
+import { EmptyState, PageHeading } from "@/components/page-heading";
 import { ActivityChart } from "@/components/charts";
 import { CompareCompanyPicker, type CompareCandidate } from "@/components/compare-company-picker";
 import { getDb } from "@/lib/db";
@@ -73,7 +74,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     <CompareCompanyPicker companies={pickerCandidates} selectedIds={selectedIds} />
 
     {!selectedMetrics.length ? <section className="card compare-empty-results">
-      <div className="empty-state"><div className="empty-icon">↔</div><h3>Your comparison will appear here</h3><p>Select at least two exporters above. We'll compare their recorded shipments, buyer relationships, destination markets, products and reported values.</p></div>
+      <EmptyState icon={ArrowLeftRight} title="Your comparison will appear here" description="Select at least two exporters above. We'll compare their recorded shipments, buyer relationships, destination markets, products and reported values." />
     </section> : <>
       <section className="card compare-results-card">
         <div className="card-title"><div><h2>Recorded exporter activity</h2><p>Metrics reflect shipment records currently stored in this workspace.</p></div><span className="compare-result-count">{selectedMetrics.length} selected</span></div>

@@ -1,9 +1,23 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth-form";
-import { SeiLogo } from "@/components/sei-logo";
+import { AuthShell } from "@/components/auth-shell";
 import { getCurrentUser } from "@/lib/auth";
+
+export const metadata: Metadata = { title: "Sign in" };
 
 export default async function LoginPage() {
   if (await getCurrentUser()) redirect("/dashboard");
-  return <main className="auth-page"><section className="auth-aside"><SeiLogo href="/" /><div><span className="eyebrow">Sialkot Export Intelligence</span><h1>Make trade records easier to explore.</h1><p>Search companies, understand recorded buyer relationships, and build focused export research lists in one workspace.</p></div><small>University prototype · Shipment records are not a complete measure of market demand.</small></section><section className="auth-content"><div className="auth-box"><h2>Welcome back</h2><p>Sign in to your export intelligence workspace.</p><AuthForm mode="login" /></div></section></main>;
+  return (
+    <AuthShell
+      eyebrow="Sialkot Export Intelligence"
+      headline="Make trade records easier to explore."
+      pitch="Search companies, understand recorded buyer relationships, and build focused export research lists in one workspace."
+      footnote="University prototype · Shipment records are not a complete measure of market demand."
+      title="Welcome back"
+      subtitle="Sign in to your export intelligence workspace."
+    >
+      <AuthForm mode="login" />
+    </AuthShell>
+  );
 }

@@ -80,17 +80,17 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
         <div className="metric-row"><span>Countries connected</span><strong>{formatNumber(destinationCount.value)}</strong></div>
         <div className="metric-row"><span>Data added</span><strong>{new Date(company.createdAt).toLocaleDateString()}</strong></div>
       </div>
-      {leadLists.length > 0 && <form action={addLeadItemAction} style={{ marginTop: 16 }}>
+      {leadLists.length > 0 && <form action={addLeadItemAction} className="lead-add-form">
         <input type="hidden" name="companyId" value={company.id} />
-        <label style={{ display: "grid", gap: 7, color: "#66736c", fontSize: 11 }}>Add to your buyer lead list
+        <label className="field-label">Add to your buyer lead list
           <select name="listId" required defaultValue=""><option value="" disabled>Select list</option>{leadLists.map((list) => <option key={list.id} value={list.id}>{list.name}</option>)}</select>
         </label>
-        <button className="button" type="submit" style={{ marginTop: 8 }}>Add to list</button>
+        <button className="button" type="submit">Add to list</button>
       </form>}
       </section>
     </div>
-    <section className="card" style={{ marginTop: 14 }}><div className="card-title"><div><h2>Shipment history</h2><p>{activity.length} most recent records associated with this company</p></div></div>
-      {activity.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>Exporter → Buyer</th><th>Product / HS code</th><th>Destination</th><th>Reported value</th></tr></thead><tbody>{activity.map((row) => <tr key={row.id}><td>{row.date}{row.demo && <span className="badge demo">Demo</span>}</td><td>{row.exporterName} → {row.buyerName}</td><td>{row.product}{row.code ? ` · ${row.code}` : ""}</td><td>{row.destination}</td><td>{row.value} {row.currency}</td></tr>)}</tbody></table></div> : <p className="form-footnote" style={{ padding: 18 }}>No shipment history is recorded for this company.</p>}
+    <section className="card"><div className="card-title"><div><h2>Shipment history</h2><p>{activity.length} most recent records associated with this company</p></div></div>
+      {activity.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>Exporter → Buyer</th><th>Product / HS code</th><th>Destination</th><th>Reported value</th></tr></thead><tbody>{activity.map((row) => <tr key={row.id}><td className="nowrap">{row.date}{row.demo && <span className="badge demo">Demo</span>}</td><td>{row.exporterName}<span className="route-arrow">→</span>{row.buyerName}</td><td>{row.product}{row.code ? ` · ${row.code}` : ""}</td><td>{row.destination}</td><td className="num">{row.value} {row.currency}</td></tr>)}</tbody></table></div> : <p className="card-note">No shipment history is recorded for this company.</p>}
     </section>
   </>;
 }
