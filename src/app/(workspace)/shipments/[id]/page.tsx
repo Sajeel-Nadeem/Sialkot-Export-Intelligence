@@ -17,7 +17,7 @@ export default async function ShipmentDetailPage({ params }: { params: Promise<{
     id: shipments.id, date: shipments.shipmentDate, exporterId: exporter.id, exporter: exporter.name,
     buyerId: buyer.id, buyer: buyer.name, product: products.name, code: hsCodes.code, codeDescription: hsCodes.description,
     origin: countries.name, destination: destination.name, quantity: shipments.quantity, unit: shipments.quantityUnit,
-    value: shipments.reportedValue, currency: shipments.currency, source: shipmentSources.name,
+    value: shipments.reportedValue, currency: shipments.currency, source: shipmentSources.name, sourceUrl: shipmentSources.sourceUrl,
     mode: shipments.transportMode, confidence: shipments.confidenceScore, demo: shipments.isDemo, originalData: shipments.originalData,
   }).from(shipments)
     .innerJoin(exporter, eq(exporter.id, shipments.exporterCompanyId))
@@ -41,7 +41,7 @@ export default async function ShipmentDetailPage({ params }: { params: Promise<{
       <div className="metric-row"><span>Route</span><strong>{record.origin} → {record.destination}</strong></div>
       <div className="metric-row"><span>Quantity</span><strong>{record.quantity} {record.unit}</strong></div>
       <div className="metric-row"><span>Reported value</span><strong>{record.value} {record.currency}</strong></div>
-      <div className="metric-row"><span>Transport / source</span><strong>{[record.mode, record.source].filter(Boolean).join(" · ") || "Not recorded"}</strong></div>
+      <div className="metric-row"><span>Transport / source</span><strong>{[record.mode, record.source].filter(Boolean).join(" · ") || "Not recorded"}{record.sourceUrl && <> · <a href={record.sourceUrl} target="_blank" rel="noreferrer">Open source</a></>}</strong></div>
       <div className="metric-row"><span>Confidence score</span><strong>{record.confidence ?? "Not recorded"}</strong></div>
     </div></section>
   </>;
